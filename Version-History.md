@@ -1,8 +1,28 @@
 # Version History
 
-This is the historical change record for WeaverDeck. The release-page cleanup keeps **v0.22.0** as the sole release/tag; older changes remain documented here and in Git history. Removing download entries does not remove features from the current plugin.
+This is the historical change record for WeaverDeck. The earlier release-page cleanup retained **v0.22.0**; older changes remain documented here and in Git history. Removing download entries does not remove features from the current plugin.
 
 Entries below are reconstructed from repository commits, versioned READMEs, release notes and recorded user testing. Some early development builds were not individually committed or released. Missing numbers are not invented. The [original release metadata and notes](https://github.com/djbauer69/WeaverDeckPlg/blob/main/docs/history/releases-before-cleanup.json) preserve the published record before cleanup, including checksums and contemporary testing caveats. Those historical caveats are not the current release status.
+
+## v0.24.1 — icon, Scene text and diagnostic cleanup
+
+Use the upstream PipeWeaver icon for shared PW artwork, the plugin/category header, Audio Buffer Size and Audio Engine Restart. Refresh artwork on existing Audio buttons as well as new ones. Replace PW fallback titles with short selection/offline labels. Include upstream attribution and the MIT license notice. Remove Scene explanatory paragraphs and ready text while retaining controls and action results. Full discovery/settings dumps, inspector redraw logging and successful per-step Scene detail become opt-in with WEAVERDECK_DEBUG=1; errors and concise result summaries remain enabled. Normal logging avoids unnecessary object serialization. 103 Node tests pass, including existing Audio button artwork and quiet logging. The earlier v0.24.0 preview runtime checks remain recorded separately; new artwork and logging changes have automated/source checks, not a new user runtime confirmation.
+
+## v0.24.0 — Scene preview
+
+Adds read-only Preview Scene beside Validate Scene, with per-step before/after values, condition outcomes, missing/ambiguous selections and provisional results after timed/engine steps. Earlier direct state changes are projected forward. No audio commands or engine operations are executed by preview. Request correlation and invalidation prevent stale Scene results.
+
+Validation: 100 Node tests and 15 Python tests pass, including a fixture derived from the user's 38-step Default Scene. The user confirmed all 38 preview steps, unchanged audio and the immediate stale-preview notice after the follow-up fix. See the [test record](https://github.com/djbauer69/WeaverDeckPlg/blob/main/releases/v0.24.0-testing.md).
+
+## v0.23.0 — grouped actions and device icons
+
+- Consolidate 51 sidebar entries into six grouped actions, retaining all operations and six separate utilities. The resulting sidebar has 12 alphabetical entries.
+- Replace the grouped inspector's fixed heading with an operation dropdown. Keep shared application/device choices, numeric settings and manual text across switches.
+- Add six Physical Input and four Physical Output icon choices, plus Default, with live volume/mute feedback.
+- Include an offline installer that backs up and migrates saved profile identifiers before installing the compact manifest. This is required because current OpenDeck does not hide legacy entries using `VisibleInActionsList` and can discard missing action identifiers.
+- Preserve hold repeat, millisecond fades, Scene behavior and inspector redraw fixes. Fade selections remain excluded from native Multi Actions.
+
+Validation: 89 Node tests and 15 Python tests pass. The user confirmed all requested grouped-action runtime checks on 7 September 2026. See the [test record](https://github.com/djbauer69/WeaverDeckPlg/blob/main/releases/v0.23.0-testing.md).
 
 ## v0.22.0 — hold repeat, millisecond fades and inspector/storage fixes
 
@@ -17,7 +37,7 @@ Entries below are reconstructed from repository commits, versioned READMEs, rele
 
 **Validation:** 77 automated tests pass. User/log checks confirm Source A/B fades, 0 ms changes, Scene fade ordering and restored durations; C922 and Volt 2 physical input fades pass after the feedback fix, including concurrent fades. On 7 September 2026 the user confirmed the inspector deletion/reselection fix works. The [runtime test record](https://github.com/djbauer69/WeaverDeckPlg/blob/main/releases/v0.22.0-testing.md) distinguishes logged evidence from visual confirmation.
 
-Current tested plugin SHA-256:
+Final v0.22.0 plugin SHA-256:
 
 ```text
 c60ab275f60ee400ca5ab1fbcc30ac9a549409872c178550a81dbb9edf377ae3
